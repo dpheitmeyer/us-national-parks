@@ -1,0 +1,34 @@
+---
+//@ts-nocheck
+import Layout from '../../layouts/Layout.astro';
+import { states } from '../../data/states.json';
+import { getParks } from '../../utils/parksData.js';
+
+export async function getStaticPaths() {
+  let npsApiData = await getParks();
+  /* parks in state */
+  return states.map((s) => ({
+    params: { code: s.code },
+    props: { state: s, parks: npsApiData.data.filter(
+       (p) =>
+       {
+        let states = p.states.split(',');
+        return states.includes(s.code);
+       }
+    )  }
+  }));
+}
+const { code } = Astro.params;
+const { parks, state } = Astro.props;
+---
+<Layout>
+<h1>{state.name}</h1>
+<ul>
+{
+    parks.map((p) => {
+       return ( <li>{p.fullName}</li>
+    )
+    })
+}
+</ul>
+</Layout>

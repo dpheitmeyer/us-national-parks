@@ -5,10 +5,12 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "clean-build" : "rm -f ./cache/* && astro build",
     "preview": "astro preview",
     "astro": "astro"
   },
   "dependencies": {
+    "@11ty/eleventy-fetch": "^5.1.0",
     "astro": "^5.14.5"
   }
 }
